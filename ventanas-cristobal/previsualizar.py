@@ -18,10 +18,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(AQUI, "vista-previa")
 PW, PH = 842, 595                                   # A4 apaisado en puntos
 
-RELLENO = {"marco": HexColor("#8EC5F0"), "vacio": white, "vidrio": HexColor("#E6F3FB")}
+RELLENO = {"marco": HexColor(spec.COLOR_PVC[1]), "vacio": white, "vidrio": HexColor("#E6F3FB"),
+           "metal": HexColor("#D9D9D9")}
 TRAZO = {                                           # (color, grosor)
-    "Marco": (HexColor("#1F5F94"), 1.3), "Hojas": (HexColor("#2F78B3"), 1.0),
-    "Vidrio": (HexColor("#6FA8C8"), 0.6), "Apertura": (HexColor("#222222"), 0.9),
+    "Marco": (HexColor("#03283A"), 1.2), "Hojas": (HexColor("#03283A"), 0.9),
+    "Vidrio": (HexColor("#5A8FAE"), 0.6), "Apertura": (HexColor("#222222"), 0.9),
     "Herrajes": (HexColor("#C0392B"), 1.0),
 }
 COTA = HexColor("#444444")

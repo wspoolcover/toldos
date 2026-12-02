@@ -13,7 +13,7 @@ Convenciones
   - MARCO / HOJA son anchos visibles ORIENTATIVOS, solo para dibujar el croquis.
 
 Primitivas de cada capa
-  ('rect', x0, y0, x1, y1, relleno)   relleno: 'marco' | 'vacio' | 'vidrio' | None (solo la vista previa lo usa)
+  ('rect', x0, y0, x1, y1, relleno)   relleno: 'marco' | 'vacio' | 'vidrio' | 'metal' | None (solo la vista previa lo usa)
   ('seg',  x0, y0, x1, y1)
 Textos: (x, y, texto, tamano).  Cotas: (tipo, a, b, pos, ref, texto) con tipo 'H' o 'V'.
 """
@@ -26,8 +26,12 @@ CAPAS = ("Marco", "Hojas", "Vidrio", "Apertura", "Herrajes")
 # --------------------------------------------------------------------------------------
 # DATOS DEL PEDIDO  (cm del pedido -> mm aqui)
 # --------------------------------------------------------------------------------------
+# "Azul claro" pedido: de la carta de colores VEKA (foliados) el azul mas claro es "Azul brillante".
+# Los otros azules (Azul acero, Azul cobalto) son oscuros. #096691 = color medido en la muestra del PDF.
+COLOR_PVC = ("Azul brillante", "#096691")
+
 GENERAL = [
-    "PVC VEKA Softline 76 - color azul claro",
+    "PVC VEKA Softline 76 - foliado VEKA \"%s\" (azul claro)" % COLOR_PVC[0],
     "Vidrio basico - herraje basico - apertura interior - vista interior",
 ]
 
@@ -60,8 +64,9 @@ VENTANAS = [
          notas=["Ambas hojas con su propia manilla.",
                 "Fijo inferior: cristal de 20 cm, marco aparte. Altura total 140 con marcos."]),
     dict(ref="V07", nombre="Cocina", tipo="oscilo1",
-         ancho=950, alto=850, uds=1, manilla_y=425,              # SUPUESTO: 95 ancho x 85 alto
-         notas=["Oscilobatiente de 1 hoja: manilla a la derecha, bisagras a la izquierda."]),
+         ancho=750, alto=850, uds=1, manilla_y=425,
+         notas=["Oscilobatiente de 1 hoja, apertura hacia la izquierda vista desde el interior:",
+                "bisagras a la izquierda, manilla a la derecha."]),
 ]
 
 
@@ -114,7 +119,7 @@ def _basculante(x0, x1, y0, y1):
 
 
 def _manilla(xc, yc, ancho=24, alto=130):
-    return _rect(xc - ancho / 2.0, yc - alto / 2.0, xc + ancho / 2.0, yc + alto / 2.0)
+    return _rect(xc - ancho / 2.0, yc - alto / 2.0, xc + ancho / 2.0, yc + alto / 2.0, "metal")
 
 
 def _flecha(xc, yc, largo, hacia_derecha):
@@ -163,7 +168,7 @@ def _oscilobatiente(v):
         # Palanca de hoja pasiva: fina, en el montante central de la hoja izquierda,
         # tapada por la hoja derecha al cerrar. Suelta los pasadores arriba y abajo.
         ym, xp = v["manilla_y"], xm - HOJA / 2.0
-        capas["Herrajes"].append(_rect(xp - 7, ym - 50, xp + 7, ym + 50))
+        capas["Herrajes"].append(_rect(xp - 7, ym - 50, xp + 7, ym + 50, "metal"))
         textos.append((xm - HOJA - 150, ym - 15, "palanca pasiva", 6.5))
     else:
         _hoja_batiente(capas, x0, x1, y0, y1, "izq", True, v["manilla_y"])      # bisagra izq., manilla dcha.

@@ -10,11 +10,18 @@ y, dentro, un Sketch por capa: Marco, Hojas, Vidrio, Apertura, Herrajes. En el s
 rectangulo exterior lleva restricciones con nombre (Ancho, Alto) y esta anclado al origen.
 Las cotas (Draft) se muestran en mm.
 
-AVISO: este script se escribio SIN poder ejecutarlo (en el entorno de desarrollo no habia
-FreeCAD). Si FreeCAD da algun error, el mensaje dira en que ventana/paso fallo.
+Probado con FreeCAD 26.3 (build 2026.09, conda-forge): 7 grupos, 35 sketches, sin objetos
+invalidos. FreeCAD puede escribir avisos "Failed to make face for sketch" en la consola: son
+inofensivos (los sketches de hojas y simbolos tienen lineas que se cruzan y no forman una cara).
+
+Los colores de linea (marco y hojas en el azul VEKA pedido) solo se guardan si el archivo se
+genera CON la interfaz de FreeCAD (macro desde la GUI). Con `freecadcmd` el archivo sale igual
+pero sin colores (todo en el color por defecto).
 """
 import os
 import sys
+
+sys.dont_write_bytecode = True
 
 import FreeCAD
 import Part
@@ -35,11 +42,16 @@ SALIDA = os.path.join(AQUI, "Ventanas_Cristobal.FCStd")
 ANCHO_FILA = 9000      # mm: ancho maximo de cada fila de ventanas en el plano
 SEPARACION = 1400      # mm entre ventanas
 
-# Color de linea de cada capa (solo con interfaz grafica). El marco, en azul claro como el PVC pedido.
+def _rgb(hexa):
+    return tuple(int(hexa[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+
+# Color de linea de cada capa (solo se guarda si el archivo se genera con la interfaz grafica).
+# Marco y hojas: el color del PVC pedido (VEKA "Azul brillante", ver ventanas_spec.COLOR_PVC).
 COLORES = {
-    "Marco": (0.45, 0.70, 0.90),
-    "Hojas": (0.25, 0.55, 0.80),
-    "Vidrio": (0.55, 0.80, 0.90),
+    "Marco": _rgb(spec.COLOR_PVC[1]),
+    "Hojas": _rgb(spec.COLOR_PVC[1]),
+    "Vidrio": (0.35, 0.65, 0.85),
     "Apertura": (0.10, 0.10, 0.10),
     "Herrajes": (0.80, 0.20, 0.10),
 }
@@ -75,8 +87,11 @@ def _crear_sketch(doc, grupo, nombre, segs, origen):
 def _color(sk, capa):
     if FreeCAD.GuiUp:
         try:
-            sk.ViewObject.LineColor = COLORES[capa]
-            sk.ViewObject.LineWidth = 2
+            vo = sk.ViewObject
+            if hasattr(vo, "AutoColor"):
+                vo.AutoColor = False                # con AutoColor activo FreeCAD no guarda LineColor
+            vo.LineColor = COLORES[capa]
+            vo.LineWidth = 2
         except Exception as e:                      # color es solo estetico
             FreeCAD.Console.PrintWarning("No se pudo colorear %s: %s\n" % (sk.Name, e))
 
