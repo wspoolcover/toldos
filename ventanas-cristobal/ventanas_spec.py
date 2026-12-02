@@ -33,8 +33,8 @@ GENERAL = [
 
 NOTA_BATIENTE_2H = [
     "Hoja derecha oscilobatiente (con manilla).",
-    "Hoja izquierda abatible: se abre soltando un pestillo inferior",
-    "en la parte interior del marco (sin manilla).",
+    "Hoja izquierda abatible (bisagras a la izquierda), sin manilla: se abre con una",
+    "palanca fina de hoja pasiva en el montante central, oculta con la hoja derecha cerrada.",
 ]
 
 VENTANAS = [
@@ -47,17 +47,18 @@ VENTANAS = [
     dict(ref="V03", nombre="Corredera 2 hojas + fijo inferior", tipo="corredera",
          hojas=2, ancho=2000, alto=1250, fijo=200, uds=1,
          notas=["Cada hoja con su propia manilla.",
-                "Fijo inferior de 20 cm; corredera de 105 cm."]),
+                "Fijo inferior: cristal de 20 cm, marco aparte. Altura total 125 con marcos."]),
     dict(ref="V04", nombre="Fijo", tipo="fijo",
          ancho=900, alto=2100, uds=2, notas=[]),
     dict(ref="V05", nombre="Dormitorio inferior 1 - corredera 3 hojas", tipo="corredera",
          hojas=3, ancho=2800, alto=1400, fijo=200, uds=1,
          notas=["Hojas izquierda y derecha, cada una con su propia manilla;",
-                "hoja central sin manilla. Fijo inferior de 20 cm (incluido en 140)."]),
+                "hoja central sin manilla. Fijo inferior: cristal de 20 cm, marco aparte.",
+                "Altura total 140 con marcos."]),
     dict(ref="V06", nombre="Dormitorio inferior 2 - corredera 2 hojas", tipo="corredera",
          hojas=2, ancho=1950, alto=1400, fijo=200, uds=1,
          notas=["Ambas hojas con su propia manilla.",
-                "Fijo inferior de 20 cm (incluido en 140)."]),
+                "Fijo inferior: cristal de 20 cm, marco aparte. Altura total 140 con marcos."]),
     dict(ref="V07", nombre="Cocina", tipo="oscilo1",
          ancho=950, alto=850, uds=1, manilla_y=425,              # SUPUESTO: 95 ancho x 85 alto
          notas=["Oscilobatiente de 1 hoja: manilla a la derecha, bisagras a la izquierda."]),
@@ -159,9 +160,11 @@ def _oscilobatiente(v):
         xm = w / 2.0
         _hoja_batiente(capas, xm, x1, y0, y1, "der", True, v["manilla_y"])      # derecha: oscilobatiente
         _hoja_batiente(capas, x0, xm, y0, y1, "izq", False)                      # izquierda: abatible
-        px = xm - HOJA - 100                                                     # pestillo inferior
-        capas["Herrajes"].append(_rect(px - 30, y0 + HOJA / 2.0 - 12, px + 30, y0 + HOJA / 2.0 + 12))
-        textos.append((px, y0 + HOJA + 50, "pestillo", 7))
+        # Palanca de hoja pasiva: fina, en el montante central de la hoja izquierda,
+        # tapada por la hoja derecha al cerrar. Suelta los pasadores arriba y abajo.
+        ym, xp = v["manilla_y"], xm - HOJA / 2.0
+        capas["Herrajes"].append(_rect(xp - 7, ym - 50, xp + 7, ym + 50))
+        textos.append((xm - HOJA - 150, ym - 15, "palanca pasiva", 6.5))
     else:
         _hoja_batiente(capas, x0, x1, y0, y1, "izq", True, v["manilla_y"])      # bisagra izq., manilla dcha.
     return capas, _cotas_generales(w, h), textos
@@ -177,14 +180,16 @@ def _fijo(v):
 
 def _corredera(v):
     w, h, n, fijo = v["ancho"], v["alto"], v["hojas"], v["fijo"]
-    capas, g = _vacia(), HOLGURA_FIJO
-    yt = float(fijo)                                   # eje del travesano = cota del fijo desde abajo
-    tr0, tr1 = yt - MARCO / 2.0, yt + MARCO / 2.0
+    capas = _vacia()
+    # Fijo inferior: `fijo` es la altura del CRISTAL (20 cm); marco inferior y travesano van aparte.
+    # La altura total `h` es la del pedido y incluye todos los marcos.
+    tr0 = MARCO + float(fijo)                          # techo del cristal fijo = base del travesano
+    tr1 = tr0 + MARCO
     capas["Marco"] += [_rect(0, 0, w, h, "marco"),
                        _rect(MARCO, MARCO, w - MARCO, h - MARCO, "vacio"),
                        _rect(MARCO, tr0, w - MARCO, tr1, "marco")]
-    capas["Vidrio"].append(_rect(MARCO + g, MARCO + g, w - MARCO - g, tr0 - g, "vidrio"))
-    textos = [(w / 2.0, (MARCO + tr0) / 2.0 - 4, "FIJO", 9)]
+    capas["Vidrio"].append(_rect(MARCO, MARCO, w - MARCO, tr0, "vidrio"))
+    textos = [(w / 2.0, MARCO + fijo / 2.0 - 4, "FIJO - cristal %s cm" % cm(fijo), 9)]
 
     ly0, ly1 = tr1, h - MARCO
     ancho_util = w - 2 * MARCO
@@ -201,7 +206,7 @@ def _corredera(v):
         if i == n - 1:                                  # hoja derecha: manilla a la derecha, desliza a la izquierda
             capas["Herrajes"].append(_manilla(xb - HOJA / 2.0, ymid))
             capas["Apertura"] += _flecha((xa + xb) / 2.0, ly0 + 0.3 * (ly1 - ly0), min(300, lw / 2.0), False)
-    cotas = _cotas_generales(w, h) + [("V", 0, yt, -170, 0, cm(yt)), ("V", yt, h, -170, 0, cm(h - yt))]
+    cotas = _cotas_generales(w, h) + [("V", MARCO, tr0, -170, 0, cm(fijo))]    # cota del cristal fijo
     return capas, cotas, textos
 
 

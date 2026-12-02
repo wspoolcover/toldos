@@ -16,8 +16,8 @@
 			<text x="30" y="525" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - color azul claro</text>
 			<text x="30" y="514" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
 			<text x="30" y="503" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Hoja derecha oscilobatiente (con manilla).</text>
-			<text x="30" y="492" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Hoja izquierda abatible: se abre soltando un pestillo inferior</text>
-			<text x="30" y="481" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,962) scale(1,-1)">en la parte interior del marco (sin manilla).</text>
+			<text x="30" y="492" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Hoja izquierda abatible (bisagras a la izquierda), sin manilla: se abre con una</text>
+			<text x="30" y="481" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,962) scale(1,-1)">palanca fina de hoja pasiva en el montante central, oculta con la hoja derecha cerrada.</text>
 			<rect x="320.53271028037386" y="114.39252336448598" width="200.9345794392524" height="261.214953271028" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(55%,77%,94%); fill-rule: evenodd;"/>
 			<rect x="334.59813084112153" y="128.45794392523365" width="172.803738317757" height="233.08411214953273" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<rect x="421.0" y="128.45794392523365" width="86.40186915887853" height="233.08411214953273" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(55%,77%,94%); fill-rule: evenodd;"/>
@@ -57,11 +57,11 @@
 			<path d="M 429.439252,231.939252 L 429.439252,258.060748 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 429.439252,258.060748 L 424.616822,258.060748 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 424.616822,258.060748 L 424.616822,231.939252 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<path d="M 382.82243,132.074766 L 394.878505,132.074766 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<path d="M 394.878505,132.074766 L 394.878505,136.897196 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<path d="M 394.878505,136.897196 L 382.82243,136.897196 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<path d="M 382.82243,136.897196 L 382.82243,132.074766 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="378.5429672897196" y="150.5607476635514" style="font-family: Times-Roman; font-size: 7px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,301) scale(1,-1)">pestillo</text>
+			<path d="M 413.565421,234.953271 L 416.378505,234.953271 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 416.378505,234.953271 L 416.378505,255.046729 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 416.378505,255.046729 L 413.565421,255.046729 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 413.565421,255.046729 L 413.565421,234.953271 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="359.7619883177571" y="241.98598130841123" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,483) scale(1,-1)">palanca pasiva</text>
 			<path d="M 320.53271,112.392523 L 320.53271,84.233645 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 521.46729,112.392523 L 521.46729,84.233645 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 320.53271,80.233645 L 521.46729,80.233645 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.7;"/>
