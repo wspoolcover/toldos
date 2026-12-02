@@ -3,15 +3,20 @@
 Vista previa (NO es FreeCAD): dibuja la misma geometria de ventanas_spec.py en SVG y PDF
 para comprobar medidas y disposicion sin abrir FreeCAD.
 
-  python3 previsualizar.py        ->  vista-previa/Vxx.svg  y  vista-previa/croquis_ventanas_preview.pdf
+  python3 previsualizar.py       ->  vista-previa/Vxx.svg y vista-previa/croquis_ventanas_preview.pdf   (espanol)
+  python3 previsualizar.py ro    ->  vista-previa/Cerere_Oferta_Tamplarie_Mojacar_RO.pdf               (rumano, solo PDF)
 """
 import os
+import sys
 
 from reportlab.graphics import renderPDF, renderSVG
 from reportlab.graphics.shapes import Drawing, Group, Line, Rect, String
 from reportlab.lib.colors import HexColor, white
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+import traduccion_ro
 import ventanas_spec as spec
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -28,19 +33,31 @@ TRAZO = {                                           # (color, grosor)
 COTA = HexColor("#444444")
 
 
-def dibujar(v):
+def _fuentes(idioma):
+    """Rumano necesita ă ș ț (no estan en Helvetica/WinAnsi): se usa DejaVu Sans."""
+    if idioma == "ro":
+        base = "/usr/share/fonts/truetype/dejavu/"
+        pdfmetrics.registerFont(TTFont("DejaVu", base + "DejaVuSans.ttf"))
+        pdfmetrics.registerFont(TTFont("DejaVu-Bold", base + "DejaVuSans-Bold.ttf"))
+        return "DejaVu", "DejaVu-Bold"
+    return "Helvetica", "Helvetica-Bold"
+
+
+def dibujar(v, idioma="es"):
+    T = traduccion_ro.tr if idioma == "ro" else (lambda s: s)
+    F, FB = _fuentes(idioma)
     capas, cotas, textos = spec.generar(v)
     w, h = v["ancho"], v["alto"]
     d = Drawing(PW, PH)
     d.add(Rect(0, 0, PW, PH, fillColor=white, strokeColor=None))
 
     # Cabecera
-    d.add(String(30, PH - 36, "%s  -  %s" % (v["ref"], v["nombre"]), fontName="Helvetica-Bold", fontSize=16))
-    d.add(String(30, PH - 54, "%d ud(s)   -   %s x %s cm (ancho x alto)   -   vista interior"
-                 % (v["uds"], spec.cm(w), spec.cm(h)), fontSize=10))
+    d.add(String(30, PH - 36, "%s  -  %s" % (v["ref"], T(v["nombre"])), fontName=FB, fontSize=16))
+    d.add(String(30, PH - 54, traduccion_ro.CABECERA[idioma] % (v["uds"], spec.cm(w), spec.cm(h)),
+                 fontName=F, fontSize=10))
     y_txt = PH - 70
     for linea in spec.GENERAL + list(v["notas"]):
-        d.add(String(30, y_txt, linea, fontSize=8, fillColor=HexColor("#555555")))
+        d.add(String(30, y_txt, T(linea), fontName=F, fontSize=8, fillColor=HexColor("#555555")))
         y_txt -= 11
 
     # Area de dibujo (deja sitio a las cotas)
@@ -65,7 +82,8 @@ def dibujar(v):
             d.add(Line(X(a), Y(b), X(c), Y(e), strokeColor=color, strokeWidth=grosor))
 
     for (x, y, texto, tam) in textos:
-        d.add(String(X(x), Y(y), texto, fontSize=tam, textAnchor="middle", fillColor=HexColor("#333333")))
+        d.add(String(X(x), Y(y), T(texto), fontName=F, fontSize=tam, textAnchor="middle",
+                     fillColor=HexColor("#333333")))
 
     # Cotas
     def tick(px, py):
@@ -80,20 +98,30 @@ def dibujar(v):
             d.add(Line(X(a), Y(pos), X(b), Y(pos), strokeColor=COTA, strokeWidth=0.7))
             tick(X(a), Y(pos)); tick(X(b), Y(pos))
             d.add(String((X(a) + X(b)) / 2.0, Y(pos) - 11, texto, fontSize=10, textAnchor="middle",
-                         fontName="Helvetica-Bold", fillColor=COTA))
+                         fontName=FB, fillColor=COTA))
         else:
             sg = 1 if pos > ref else -1
             d.add(Line(X(ref) + 2 * sg, Y(a), X(pos) + 4 * sg, Y(a), strokeColor=COTA, strokeWidth=0.4))
             d.add(Line(X(ref) + 2 * sg, Y(b), X(pos) + 4 * sg, Y(b), strokeColor=COTA, strokeWidth=0.4))
             d.add(Line(X(pos), Y(a), X(pos), Y(b), strokeColor=COTA, strokeWidth=0.7))
             tick(X(pos), Y(a)); tick(X(pos), Y(b))
-            etiqueta = String(0, 0, texto, fontSize=10, textAnchor="middle", fontName="Helvetica-Bold", fillColor=COTA)
+            etiqueta = String(0, 0, texto, fontSize=10, textAnchor="middle", fontName=FB, fillColor=COTA)
             d.add(Group(etiqueta, transform=(0, 1, -1, 0, X(pos) - 6 * sg - (4 if sg < 0 else 0), (Y(a) + Y(b)) / 2.0)))
     return d
 
 
 def main():
     os.makedirs(SALIDA, exist_ok=True)
+    if len(sys.argv) > 1 and sys.argv[1] == "ro":
+        ruta = os.path.join(SALIDA, "Cerere_Oferta_Tamplarie_Mojacar_RO.pdf")
+        pdf = canvas.Canvas(ruta, pagesize=(PW, PH))
+        pdf.setTitle("Cerere ofertă - tâmplărie PVC - Mojácar")
+        for v in spec.VENTANAS:
+            renderPDF.draw(dibujar(v, "ro"), pdf, 0, 0)
+            pdf.showPage()
+        pdf.save()
+        print("PDF en rumano:", ruta)
+        return
     pdf = canvas.Canvas(os.path.join(SALIDA, "croquis_ventanas_preview.pdf"), pagesize=(PW, PH))
     pdf.setTitle("Croquis ventanas Cristobal (vista previa)")
     for v in spec.VENTANAS:

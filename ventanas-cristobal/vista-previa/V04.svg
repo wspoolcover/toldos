@@ -12,9 +12,9 @@
 		<g transform="">
 			<rect x="0" y="0" width="842" height="595" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="30" y="559" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1118) scale(1,-1)">V04  -  Fijo</text>
-			<text x="30" y="541" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">2 ud(s)   -   90 x 210 cm (ancho x alto)   -   vista interior</text>
-			<text x="30" y="525" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
-			<text x="30" y="514" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
+			<text x="30" y="541" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">2 ud(s)   -   90 x 210 cm (ancho x alto)   -   vista interior</text>
+			<text x="30" y="525" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
+			<text x="30" y="514" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
 			<rect x="350.13265306122446" y="96.14285714285714" width="141.73469387755102" height="330.7142857142858" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,40%,56%); fill-rule: evenodd;"/>
 			<rect x="361.156462585034" y="107.16666666666666" width="119.68707482993199" height="308.66666666666663" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<rect x="363.5187074829932" y="109.52891156462584" width="114.96258503401361" height="303.94217687074826" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,98%); fill-rule: evenodd;"/>
@@ -30,7 +30,7 @@
 			<path d="M 478.481293,109.528912 L 478.481293,413.471088 Z" style="stroke: rgb(35%,56%,68%); stroke-linecap: butt; stroke-width: 0.6;"/>
 			<path d="M 478.481293,413.471088 L 363.518707,413.471088 Z" style="stroke: rgb(35%,56%,68%); stroke-linecap: butt; stroke-width: 0.6;"/>
 			<path d="M 363.518707,413.471088 L 363.518707,109.528912 Z" style="stroke: rgb(35%,56%,68%); stroke-linecap: butt; stroke-width: 0.6;"/>
-			<text x="409.0" y="261.5" style="font-family: Times-Roman; font-size: 12px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,523) scale(1,-1)">FIJO</text>
+			<text x="407.998" y="261.5" style="font-family: Helvetica; font-size: 12px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,523) scale(1,-1)">FIJO</text>
 			<path d="M 350.132653,94.142857 L 350.132653,73.370748 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 491.867347,94.142857 L 491.867347,73.370748 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 350.132653,69.370748 L 491.867347,69.370748 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.7;"/>

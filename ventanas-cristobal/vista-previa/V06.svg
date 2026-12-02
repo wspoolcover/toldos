@@ -12,11 +12,11 @@
 		<g transform="">
 			<rect x="0" y="0" width="842" height="595" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="30" y="559" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1118) scale(1,-1)">V06  -  Dormitorio inferior 2 - corredera 2 hojas</text>
-			<text x="30" y="541" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">1 ud(s)   -   195 x 140 cm (ancho x alto)   -   vista interior</text>
-			<text x="30" y="525" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
-			<text x="30" y="514" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
-			<text x="30" y="503" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Ambas hojas con su propia manilla.</text>
-			<text x="30" y="492" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Fijo inferior: cristal de 20 cm, marco aparte. Altura total 140 con marcos.</text>
+			<text x="30" y="541" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">1 ud(s)   -   195 x 140 cm (ancho x alto)   -   vista interior</text>
+			<text x="30" y="525" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
+			<text x="30" y="514" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
+			<text x="30" y="503" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Ambas hojas con su propia manilla.</text>
+			<text x="30" y="492" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Fijo inferior: cristal de 20 cm, marco aparte. Altura total 140 con marcos.</text>
 			<rect x="229.046875" y="112.6875" width="383.90625" height="275.625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,40%,56%); fill-rule: evenodd;"/>
 			<rect x="242.828125" y="126.46875" width="356.34375" height="248.0625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<rect x="242.828125" y="165.84375" width="356.34375" height="13.78125" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,40%,56%); fill-rule: evenodd;"/>
@@ -73,7 +73,7 @@
 			<path d="M 595.628125,264.28125 L 595.628125,289.875 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 595.628125,289.875 L 590.903125,289.875 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 590.903125,289.875 L 590.903125,264.28125 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="385.0045" y="145.36875" style="font-family: Times-Roman; font-size: 9px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,290) scale(1,-1)">FIJO - cristal 20 cm</text>
+			<text x="381.99399999999997" y="145.36875" style="font-family: Helvetica; font-size: 9px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,290) scale(1,-1)">FIJO - cristal 20 cm</text>
 			<path d="M 229.046875,110.6875 L 229.046875,83.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 612.953125,110.6875 L 612.953125,83.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 229.046875,79.21875 L 612.953125,79.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.7;"/>

@@ -12,13 +12,13 @@
 		<g transform="">
 			<rect x="0" y="0" width="842" height="595" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="30" y="559" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1118) scale(1,-1)">V05  -  Dormitorio inferior 1 - corredera 3 hojas</text>
-			<text x="30" y="541" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">1 ud(s)   -   280 x 140 cm (ancho x alto)   -   vista interior</text>
-			<text x="30" y="525" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
-			<text x="30" y="514" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
-			<text x="30" y="503" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Marco de 3 carriles (3 guias): cada hoja corre por su propio carril.</text>
-			<text x="30" y="492" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Hojas izquierda y derecha con su propia manilla; la hoja central corre</text>
-			<text x="30" y="481" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,962) scale(1,-1)">hacia los dos lados (sin manilla). Fijo inferior: cristal de 20 cm, marco aparte.</text>
-			<text x="30" y="470" style="font-family: Times-Roman; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,940) scale(1,-1)">Altura total 140 con marcos.</text>
+			<text x="30" y="541" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1082) scale(1,-1)">1 ud(s)   -   280 x 140 cm (ancho x alto)   -   vista interior</text>
+			<text x="30" y="525" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1050) scale(1,-1)">PVC VEKA Softline 76 - foliado VEKA "Azul brillante" (azul claro)</text>
+			<text x="30" y="514" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1028) scale(1,-1)">Vidrio basico - herraje basico - apertura interior - vista interior</text>
+			<text x="30" y="503" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Marco de 3 carriles (3 guias): cada hoja corre por su propio carril.</text>
+			<text x="30" y="492" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,984) scale(1,-1)">Hojas izquierda y derecha con su propia manilla; la hoja central corre</text>
+			<text x="30" y="481" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,962) scale(1,-1)">hacia los dos lados (sin manilla). Fijo inferior: cristal de 20 cm, marco aparte.</text>
+			<text x="30" y="470" style="font-family: Helvetica; font-size: 8px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,940) scale(1,-1)">Altura total 140 con marcos.</text>
 			<rect x="159.125" y="108.5625" width="523.75" height="261.875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,40%,56%); fill-rule: evenodd;"/>
 			<rect x="172.21875" y="121.65625" width="497.5625" height="235.6875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<rect x="172.21875" y="159.06696428571428" width="497.5625" height="13.09375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,40%,56%); fill-rule: evenodd;"/>
@@ -90,7 +90,7 @@
 			<path d="M 666.414286,252.59375 L 666.414286,276.910714 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 666.414286,276.910714 L 661.925,276.910714 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 661.925,276.910714 L 661.925,252.59375 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="385.0045" y="139.61339285714286" style="font-family: Times-Roman; font-size: 9px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,279) scale(1,-1)">FIJO - cristal 20 cm</text>
+			<text x="381.99399999999997" y="139.61339285714286" style="font-family: Helvetica; font-size: 9px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,279) scale(1,-1)">FIJO - cristal 20 cm</text>
 			<path d="M 159.125,106.5625 L 159.125,80.763393 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 682.875,106.5625 L 682.875,80.763393 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 159.125,76.763393 L 682.875,76.763393 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.7;"/>
