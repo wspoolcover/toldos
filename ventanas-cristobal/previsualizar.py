@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""
+Vista previa (NO es FreeCAD): dibuja la misma geometria de ventanas_spec.py en SVG y PDF
+para comprobar medidas y disposicion sin abrir FreeCAD.
+
+  python3 previsualizar.py        ->  vista-previa/Vxx.svg  y  vista-previa/croquis_ventanas_preview.pdf
+"""
+import os
+
+from reportlab.graphics import renderPDF, renderSVG
+from reportlab.graphics.shapes import Drawing, Group, Line, Rect, String
+from reportlab.lib.colors import HexColor, white
+from reportlab.pdfgen import canvas
+
+import ventanas_spec as spec
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SALIDA = os.path.join(AQUI, "vista-previa")
+PW, PH = 842, 595                                   # A4 apaisado en puntos
+
+RELLENO = {"marco": HexColor("#8EC5F0"), "vacio": white, "vidrio": HexColor("#E6F3FB")}
+TRAZO = {                                           # (color, grosor)
+    "Marco": (HexColor("#1F5F94"), 1.3), "Hojas": (HexColor("#2F78B3"), 1.0),
+    "Vidrio": (HexColor("#6FA8C8"), 0.6), "Apertura": (HexColor("#222222"), 0.9),
+    "Herrajes": (HexColor("#C0392B"), 1.0),
+}
+COTA = HexColor("#444444")
+
+
+def dibujar(v):
+    capas, cotas, textos = spec.generar(v)
+    w, h = v["ancho"], v["alto"]
+    d = Drawing(PW, PH)
+    d.add(Rect(0, 0, PW, PH, fillColor=white, strokeColor=None))
+
+    # Cabecera
+    d.add(String(30, PH - 36, "%s  -  %s" % (v["ref"], v["nombre"]), fontName="Helvetica-Bold", fontSize=16))
+    d.add(String(30, PH - 54, "%d ud(s)   -   %s x %s cm (ancho x alto)   -   vista interior"
+                 % (v["uds"], spec.cm(w), spec.cm(h)), fontSize=10))
+    y_txt = PH - 70
+    for linea in spec.GENERAL + list(v["notas"]):
+        d.add(String(30, y_txt, linea, fontSize=8, fillColor=HexColor("#555555")))
+        y_txt -= 11
+
+    # Area de dibujo (deja sitio a las cotas)
+    margen = 420
+    area_x0, area_x1, area_y0, area_y1 = 30, PW - 30, 30, y_txt - 10
+    s = min((area_x1 - area_x0) / (w + 2 * margen), (area_y1 - area_y0) / (h + 2 * margen))
+    tx = area_x0 + ((area_x1 - area_x0) - s * w) / 2.0
+    ty = area_y0 + ((area_y1 - area_y0) - s * h) / 2.0
+
+    def X(x): return tx + x * s
+    def Y(y): return ty + y * s
+
+    # Rellenos (en orden de capa) y despues los trazos
+    for capa in spec.CAPAS:
+        for p in capas[capa]:
+            if p[0] == "rect" and p[5]:
+                d.add(Rect(X(p[1]), Y(p[2]), (p[3] - p[1]) * s, (p[4] - p[2]) * s,
+                           fillColor=RELLENO[p[5]], strokeColor=None))
+    for capa in spec.CAPAS:
+        color, grosor = TRAZO[capa]
+        for (a, b, c, e) in spec.segmentos_de_capa(capas[capa]):
+            d.add(Line(X(a), Y(b), X(c), Y(e), strokeColor=color, strokeWidth=grosor))
+
+    for (x, y, texto, tam) in textos:
+        d.add(String(X(x), Y(y), texto, fontSize=tam, textAnchor="middle", fillColor=HexColor("#333333")))
+
+    # Cotas
+    def tick(px, py):
+        d.add(Line(px - 3, py - 3, px + 3, py + 3, strokeColor=COTA, strokeWidth=0.8))
+
+    for (tipo, a, b, pos, ref, texto) in cotas:
+        if tipo == "H":
+            d.add(Line(X(a), Y(ref) - 2 * (1 if pos < ref else -1), X(a), Y(pos) + (4 if pos < ref else -4),
+                       strokeColor=COTA, strokeWidth=0.4))
+            d.add(Line(X(b), Y(ref) - 2 * (1 if pos < ref else -1), X(b), Y(pos) + (4 if pos < ref else -4),
+                       strokeColor=COTA, strokeWidth=0.4))
+            d.add(Line(X(a), Y(pos), X(b), Y(pos), strokeColor=COTA, strokeWidth=0.7))
+            tick(X(a), Y(pos)); tick(X(b), Y(pos))
+            d.add(String((X(a) + X(b)) / 2.0, Y(pos) - 11, texto, fontSize=10, textAnchor="middle",
+                         fontName="Helvetica-Bold", fillColor=COTA))
+        else:
+            sg = 1 if pos > ref else -1
+            d.add(Line(X(ref) + 2 * sg, Y(a), X(pos) + 4 * sg, Y(a), strokeColor=COTA, strokeWidth=0.4))
+            d.add(Line(X(ref) + 2 * sg, Y(b), X(pos) + 4 * sg, Y(b), strokeColor=COTA, strokeWidth=0.4))
+            d.add(Line(X(pos), Y(a), X(pos), Y(b), strokeColor=COTA, strokeWidth=0.7))
+            tick(X(pos), Y(a)); tick(X(pos), Y(b))
+            etiqueta = String(0, 0, texto, fontSize=10, textAnchor="middle", fontName="Helvetica-Bold", fillColor=COTA)
+            d.add(Group(etiqueta, transform=(0, 1, -1, 0, X(pos) - 6 * sg - (4 if sg < 0 else 0), (Y(a) + Y(b)) / 2.0)))
+    return d
+
+
+def main():
+    os.makedirs(SALIDA, exist_ok=True)
+    pdf = canvas.Canvas(os.path.join(SALIDA, "croquis_ventanas_preview.pdf"), pagesize=(PW, PH))
+    pdf.setTitle("Croquis ventanas Cristobal (vista previa)")
+    for v in spec.VENTANAS:
+        d = dibujar(v)
+        renderSVG.drawToFile(d, os.path.join(SALIDA, "%s.svg" % v["ref"]))
+        renderPDF.draw(d, pdf, 0, 0)
+        pdf.showPage()
+    pdf.save()
+    print("Vista previa escrita en", SALIDA)
+
+
+main()
