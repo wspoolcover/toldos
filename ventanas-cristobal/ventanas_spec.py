@@ -56,8 +56,9 @@ VENTANAS = [
          ancho=900, alto=2100, uds=2, notas=[]),
     dict(ref="V05", nombre="Dormitorio inferior 1 - corredera 3 hojas", tipo="corredera",
          hojas=3, ancho=2800, alto=1400, fijo=200, uds=1,
-         notas=["Hojas izquierda y derecha, cada una con su propia manilla;",
-                "hoja central sin manilla. Fijo inferior: cristal de 20 cm, marco aparte.",
+         notas=["Marco de 3 carriles (3 guias): cada hoja corre por su propio carril.",
+                "Hojas izquierda y derecha con su propia manilla; la hoja central corre",
+                "hacia los dos lados (sin manilla). Fijo inferior: cristal de 20 cm, marco aparte.",
                 "Altura total 140 con marcos."]),
     dict(ref="V06", nombre="Dormitorio inferior 2 - corredera 2 hojas", tipo="corredera",
          hojas=2, ancho=1950, alto=1400, fijo=200, uds=1,
@@ -126,6 +127,14 @@ def _flecha(xc, yc, largo, hacia_derecha):
     s = 1 if hacia_derecha else -1
     xa, xb = xc - s * largo / 2.0, xc + s * largo / 2.0
     return [_seg(xa, yc, xb, yc), _seg(xb, yc, xb - s * 50, yc + 30), _seg(xb, yc, xb - s * 50, yc - 30)]
+
+
+def _flecha_doble(xc, yc, largo):
+    """Flecha con punta en los dos extremos: la hoja corre hacia los dos lados."""
+    xa, xb = xc - largo / 2.0, xc + largo / 2.0
+    return [_seg(xa, yc, xb, yc),
+            _seg(xa, yc, xa + 50, yc + 30), _seg(xa, yc, xa + 50, yc - 30),
+            _seg(xb, yc, xb - 50, yc + 30), _seg(xb, yc, xb - 50, yc - 30)]
 
 
 def _vacia():
@@ -211,6 +220,8 @@ def _corredera(v):
         if i == n - 1:                                  # hoja derecha: manilla a la derecha, desliza a la izquierda
             capas["Herrajes"].append(_manilla(xb - HOJA / 2.0, ymid))
             capas["Apertura"] += _flecha((xa + xb) / 2.0, ly0 + 0.3 * (ly1 - ly0), min(300, lw / 2.0), False)
+        if 0 < i < n - 1:                               # hoja central: carril propio, corre hacia los dos lados
+            capas["Apertura"] += _flecha_doble((xa + xb) / 2.0, ly0 + 0.3 * (ly1 - ly0), min(400, lw / 2.0))
     cotas = _cotas_generales(w, h) + [("V", MARCO, tr0, -170, 0, cm(fijo))]    # cota del cristal fijo
     return capas, cotas, textos
 
