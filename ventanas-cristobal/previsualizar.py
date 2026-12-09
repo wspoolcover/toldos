@@ -43,7 +43,8 @@ def _fuentes(idioma):
     return "Helvetica", "Helvetica-Bold"
 
 
-def dibujar(v, idioma="es"):
+def dibujar(v, idioma="es", caja=None):
+    """`caja`: lista de (texto, negrita) que se dibuja en un recuadro arriba a la derecha (precios)."""
     T = traduccion_ro.tr if idioma == "ro" else (lambda s: s)
     F, FB = _fuentes(idioma)
     capas, cotas, textos = spec.generar(v)
@@ -59,6 +60,18 @@ def dibujar(v, idioma="es"):
     for linea in spec.GENERAL + list(v["notas"]):
         d.add(String(30, y_txt, T(linea), fontName=F, fontSize=8, fillColor=HexColor("#555555")))
         y_txt -= 11
+
+    if caja:
+        ancho_caja, alto_linea = 232, 13
+        alto_caja = alto_linea * len(caja) + 8
+        x0 = PW - 30 - ancho_caja
+        y0 = PH - 22 - alto_caja
+        d.add(Rect(x0, y0, ancho_caja, alto_caja, fillColor=HexColor("#F3F8FB"),
+                   strokeColor=HexColor("#5A8FAE"), strokeWidth=0.8))
+        for i, (texto, negrita) in enumerate(caja):
+            d.add(String(x0 + 8, y0 + alto_caja - 14 - i * alto_linea, texto,
+                         fontName=FB if negrita else F, fontSize=9 if not negrita else 9.5,
+                         fillColor=HexColor("#03283A")))
 
     # Area de dibujo (deja sitio a las cotas)
     margen = 420
@@ -133,4 +146,5 @@ def main():
     print("Vista previa escrita en", SALIDA)
 
 
-main()
+if __name__ == "__main__":
+    main()
