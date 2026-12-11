@@ -17,19 +17,22 @@ sys.dont_write_bytecode = True
 PROVEEDORES = {
     "optimedia": {
         "nombre": "Optimedia (Oradea)",
-        "oferta": "WS Cover- Mojacar.pdf + WS Cover- Mojacar Slide.pdf (04/12/2026)",
-        "sistema": "V01, V02, V04, V07: VEKA 76 MD (OptiFusion) - V03, V05, V06: Cortizo C70 corredera",
+        "oferta": "WS Cover- Mojacar.pdf (04/12/2026) + WS Cover- Mojacar Slide mod 1.pdf (11/12/2026)",
+        "sistema": "V01, V02, V04, V07: VEKA 76 MD (OptiFusion) - V03, V05, V06: Cortizo C70 corredera + ventana fija inferior acoplada",
         "color": 'Blanco foliado "Brillantblau" int./ext. (= VEKA "Azul brillante")',
         "incoterm": "EXW Oradea; embalaje incluido",
         "plazo": "5 semanas",
         "validez": "30 dias naturales (hasta 03/01/2027), firmada y devuelta en 10 dias",
         "lineas": {"V01": 2039.82, "V02": 5402.26, "V04": 749.72, "V07": 246.04,
-                   "V03": 906.43, "V05": 1357.03, "V06": 906.43},
+                   "V03": 964.77, "V05": 1433.78, "V06": 999.20},   # correderas: oferta "Slide mod 1" (11/12)
         "factor": 0.70,                       # "Additional discount 30 %" en ambos PDF
         "extras": [],                         # transporte a Mojacar: NO incluido
-        "total_oferta": 5906.49 + 2218.92,    # 5.906,49 (batientes/fijos) + 2.218,92 (correderas)
+        "total_oferta": 5906.49 + 2378.43,    # 5.906,49 (batientes/fijos) + 2.378,43 (correderas con fijo inferior)
         "notas": [
-            "Correderas (V03, V05, V06) en Cortizo C70 y SIN fijo inferior: no se pueden hacer como el croquis.",
+            "Correderas V03, V05, V06: Cortizo C70 + ventana fija inferior independiente acoplada (perfil de acople).",
+            "El fijo mide 26 cm en total con cristal de 15 cm (pedido: cristal de 20 cm): lo hicieron con el minimo que pueden fabricar.",
+            "V03 sale de 126 cm de alto (998 corredera + 260 fijo + 2 acople), no 125.",
+            "Soldadura Graf no disponible en esas posiciones; herraje plateado (no hay herraje de color en PVC).",
             "Transporte a Mojacar no incluido (EXW).",
         ],
     },

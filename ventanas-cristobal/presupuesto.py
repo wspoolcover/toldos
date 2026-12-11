@@ -10,6 +10,7 @@ INSTALACION_EUR_UD (EUR por unidad y por posicion; "*" vale para todas). Vacio =
 """
 import os
 import sys
+import textwrap
 
 sys.dont_write_bytecode = True
 
@@ -29,9 +30,9 @@ SALIDA = os.path.join(AQUI, "presupuesto")
 PW, PH = previsualizar.PW, previsualizar.PH
 
 PROVEEDOR_BASE = "optimedia"          # el mas barato de los tres, con el color exacto (Brillantblau)
-FECHA = "09/12/2026"
+FECHA = "11/12/2026"
 INSTALACION_EUR_UD = {}               # ej.: {"*": 60.0} o {"V01": 55.0, "V02": 90.0, ...}
-POSICIONES_SIN_FIJO = ("V03", "V05", "V06")   # el proveedor base no puede hacer el fijo inferior (Cortizo C70)
+POSICIONES_A_CONFIRMAR = ("V03", "V05", "V06")   # fijo inferior del proveedor base: 15 cm de cristal en vez de 20
 
 AZUL = HexColor("#03283A")
 
@@ -56,13 +57,13 @@ def filas():
             "medidas": "%s x %s" % (spec.cm(v["ancho"]), spec.cm(v["alto"])),
             "pu": pu, "total": round(pu * uds, 2),
             "ins": ins, "total_con": None if ins is None else round((pu + ins) * uds, 2),
-            "sin_fijo": ref in POSICIONES_SIN_FIJO,
+            "a_confirmar": ref in POSICIONES_A_CONFIRMAR,
         })
     return out
 
 
 def caja_precio(f):
-    asterisco = " (*)" if f["sin_fijo"] else ""
+    asterisco = " (*)" if f["a_confirmar"] else ""
     lineas = [("Precio sin instalación%s" % asterisco, True),
               ("%s x %d ud = %s" % (eur(f["pu"]), f["uds"], eur(f["total"])), False)]
     if f["ins"] is None:
@@ -71,8 +72,8 @@ def caja_precio(f):
         lineas += [("Con instalación: %s x %d ud" % (eur(f["pu"] + f["ins"]), f["uds"]), True),
                    ("= %s" % eur(f["total_con"]), False)]
     lineas.append(("No incluye premarco ni IVA", False))
-    if f["sin_fijo"]:
-        lineas.append(("(*) sin fijo inferior: a confirmar", False))
+    if f["a_confirmar"]:
+        lineas.append(("(*) fijo inferior con 15 cm de cristal: a confirmar", False))
     return lineas
 
 
@@ -100,7 +101,7 @@ def pagina_resumen(pdf, rows):
            "Total sin\ninstalación", "Instalación\npor ud", "Total con\ninstalación"]
     datos = [cab]
     for r in rows:
-        datos.append([r["ref"], Paragraph(r["nombre"] + (" (*)" if r["sin_fijo"] else ""), est), str(r["uds"]),
+        datos.append([r["ref"], Paragraph(r["nombre"] + (" (*)" if r["a_confirmar"] else ""), est), str(r["uds"]),
                       r["medidas"], eur(r["pu"]), eur(r["total"]),
                       "pendiente" if r["ins"] is None else eur(r["ins"]),
                       "pendiente" if r["total_con"] is None else eur(r["total_con"])])
@@ -130,15 +131,16 @@ def pagina_resumen(pdf, rows):
            "Transporte hasta la obra (Mojácar): pendiente de confirmar, no incluido en los totales.",
            "Batientes y fijos: PVC VEKA 76 MD foliado \"Brillantblau\" (azul brillante) por dentro y por fuera. "
            "Cristal doble 24 mm (Ar + bajo emisivo; 28 mm laminado en los fijos V04).",
-           "(*) Correderas V03, V05 y V06: el fabricante las ofrece en Cortizo C70 y sin el fijo inferior de 20 cm "
-           "dibujado en el croquis; pendiente de confirmar."]
+           "(*) Correderas V03, V05 y V06 (Cortizo C70): fijo inferior como ventana independiente acoplada, con 26 cm en total y "
+           "15 cm de cristal (el croquis pide 20 cm de cristal); V03 queda en 126 cm de alto. Pendiente de confirmar."]
     y = y_tabla - 18
     pdf.setFont(FB, 9); pdf.setFillColor(AZUL)
     pdf.drawString(30, y, "Observaciones")
     pdf.setFont(F, 8.5); pdf.setFillColor(HexColor("#333333"))
     for linea in obs:
-        y -= 12
-        pdf.drawString(36, y, "- " + linea)
+        for i, trozo in enumerate(textwrap.wrap(linea, 165)):
+            y -= 12
+            pdf.drawString(36 if i == 0 else 43, y, ("- " if i == 0 else "") + trozo)
     pdf.showPage()
     return t_sin, t_con
 
