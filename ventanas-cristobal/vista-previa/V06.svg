@@ -74,6 +74,9 @@
 			<path d="M 595.628125,289.875 L 590.903125,289.875 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<path d="M 590.903125,289.875 L 590.903125,264.28125 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1;"/>
 			<text x="381.99399999999997" y="145.36875" style="font-family: Helvetica; font-size: 9px;fill: rgb(20%,20%,20%); stroke:none;" transform="translate(0,290) scale(1,-1)">FIJO - cristal 20 cm</text>
+			<text x="229.046875" y="55.59375" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(70%,14%,11%); stroke:none;" transform="translate(0,111) scale(1,-1)">ATENCIÓN - NOTA PARA EL FABRICANTE</text>
+			<text x="229.046875" y="40.828125" style="font-family: Helvetica; font-size: 10px;fill: rgb(70%,14%,11%); stroke:none;" transform="translate(0,81) scale(1,-1)">El fijo inferior ha de tener 20 cm de CRISTAL (altura visible del cristal).</text>
+			<text x="229.046875" y="26.0625" style="font-family: Helvetica; font-size: 10px;fill: rgb(70%,14%,11%); stroke:none;" transform="translate(0,52) scale(1,-1)">No son 20 cm de ventana: marco inferior y travesaño van aparte. Altura total 140 cm con marcos.</text>
 			<path d="M 229.046875,110.6875 L 229.046875,83.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 612.953125,110.6875 L 612.953125,83.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<path d="M 229.046875,79.21875 L 612.953125,79.21875 Z" style="stroke: rgb(26%,26%,26%); stroke-linecap: butt; stroke-width: 0.7;"/>

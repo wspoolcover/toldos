@@ -15,7 +15,12 @@ Convenciones
 Primitivas de cada capa
   ('rect', x0, y0, x1, y1, relleno)   relleno: 'marco' | 'vacio' | 'vidrio' | 'metal' | None (solo la vista previa lo usa)
   ('seg',  x0, y0, x1, y1)
-Textos: (x, y, texto, tamano).  Cotas: (tipo, a, b, pos, ref, texto) con tipo 'H' o 'V'.
+Textos: (x, y, texto, tamano) o (x, y, texto, tamano, "aviso").  Cotas: (tipo, a, b, pos, ref, texto) con tipo 'H' o 'V'.
+  "aviso" = nota para el fabricante: texto rojo, alineado a la izquierda en x (por debajo del croquis).
+
+REGLA DEL PEDIDO (confirmada por el cliente): cuando un fijo inferior se pide "de N cm de CRISTAL", N es la altura
+VISIBLE del cristal (marco inferior y travesano van aparte). Ademas de dibujarlo y acotarlo, `_corredera` anade
+siempre la nota "ATENCION - NOTA PARA EL FABRICANTE" debajo del croquis (FreeCAD y PDF es/ro).
 """
 
 MARCO = 70            # ancho visto del marco (mm)
@@ -192,6 +197,18 @@ def _fijo(v):
     return capas, _cotas_generales(w, h), [(w / 2.0, h / 2.0, "FIJO", 12)]
 
 
+def aviso_fijo(fijo, alto):
+    """Nota para el fabricante bajo el croquis: el fijo es de `fijo` mm de CRISTAL (no de ventana). Lineas fijas
+    (traduccion_ro las tiene literales)."""
+    n, tot = cm(fijo), cm(alto)
+    lineas = [
+        "ATENCI\u00d3N - NOTA PARA EL FABRICANTE",
+        "El fijo inferior ha de tener %s cm de CRISTAL (altura visible del cristal)." % n,
+        "No son %s cm de ventana: marco inferior y travesa\u00f1o van aparte. Altura total %s cm con marcos." % (n, tot),
+    ]
+    return [(0, -290 - 75 * i, t, 9, "aviso") for i, t in enumerate(lineas)]
+
+
 def _corredera(v):
     w, h, n, fijo = v["ancho"], v["alto"], v["hojas"], v["fijo"]
     capas = _vacia()
@@ -223,6 +240,7 @@ def _corredera(v):
         if 0 < i < n - 1:                               # hoja central: carril propio, corre hacia los dos lados
             capas["Apertura"] += _flecha_doble((xa + xb) / 2.0, ly0 + 0.3 * (ly1 - ly0), min(400, lw / 2.0))
     cotas = _cotas_generales(w, h) + [("V", MARCO, tr0, -170, 0, cm(fijo))]    # cota del cristal fijo
+    textos += aviso_fijo(fijo, h)
     return capas, cotas, textos
 
 

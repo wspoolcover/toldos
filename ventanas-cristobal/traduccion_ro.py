@@ -54,6 +54,15 @@ RO = {
     "FIJO": "FIX",
     "FIJO - cristal 20 cm": "FIX - geam 20 cm",
     "palanca pasiva": "manetă pasivă",
+
+    # --- nota para el fabricante (fijo inferior: 20 cm de CRISTAL)
+    "ATENCI\u00d3N - NOTA PARA EL FABRICANTE": "ATEN\u021aIE - NOT\u0102 PENTRU PRODUC\u0102TOR",
+    "El fijo inferior ha de tener 20 cm de CRISTAL (altura visible del cristal).":
+        "Partea fix\u0103 inferioar\u0103 trebuie s\u0103 aib\u0103 20 cm de GEAM (\u00een\u0103l\u021bimea vizibil\u0103 a geamului).",
+    "No son 20 cm de ventana: marco inferior y travesa\u00f1o van aparte. Altura total 125 cm con marcos.":
+        "Nu sunt 20 cm de fereastr\u0103: tocul inferior \u0219i traversa sunt separate. \u00cen\u0103l\u021bime total\u0103 125 cm, cu tocuri.",
+    "No son 20 cm de ventana: marco inferior y travesa\u00f1o van aparte. Altura total 140 cm con marcos.":
+        "Nu sunt 20 cm de fereastr\u0103: tocul inferior \u0219i traversa sunt separate. \u00cen\u0103l\u021bime total\u0103 140 cm, cu tocuri.",
 }
 
 CABECERA = {

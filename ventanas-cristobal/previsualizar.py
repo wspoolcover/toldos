@@ -94,7 +94,12 @@ def dibujar(v, idioma="es", caja=None):
         for (a, b, c, e) in spec.segmentos_de_capa(capas[capa]):
             d.add(Line(X(a), Y(b), X(c), Y(e), strokeColor=color, strokeWidth=grosor))
 
-    for (x, y, texto, tam) in textos:
+    for t in textos:
+        x, y, texto, tam = t[:4]
+        if len(t) > 4 and t[4] == "aviso":              # nota para el fabricante: roja, alineada a la izquierda
+            d.add(String(X(x), Y(y), T(texto), fontName=FB if texto.startswith("ATENCI") else F, fontSize=10,
+                         textAnchor="start", fillColor=HexColor("#B3261E")))
+            continue
         d.add(String(X(x), Y(y), T(texto), fontName=F, fontSize=tam, textAnchor="middle",
                      fillColor=HexColor("#333333")))
 

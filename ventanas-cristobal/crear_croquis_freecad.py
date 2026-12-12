@@ -105,6 +105,17 @@ def _texto(doc, lineas, x, y):
         FreeCAD.Console.PrintWarning("No se pudo crear el texto %r: %s\n" % (lineas, e))
 
 
+def _estilo_aviso(obj):
+    """Nota para el fabricante: texto grande y rojo (el tamano por defecto de Draft, 3,5 mm, no se ve en un croquis de metros)."""
+    if obj is not None and FreeCAD.GuiUp:
+        try:
+            vo = obj.ViewObject
+            vo.FontSize = 45
+            vo.TextColor = (0.70, 0.15, 0.12)
+        except Exception as e:
+            FreeCAD.Console.PrintWarning("No se pudo dar estilo a la nota %s: %s\n" % (obj.Name, e))
+
+
 def _cota(doc, c, origen):
     tipo, a, b, pos, ref, texto = c
     ox, oy = origen
@@ -136,8 +147,12 @@ def construir_ventana(doc, v, origen):
                 FreeCAD.Console.PrintWarning("%s: restricciones del marco no aplicadas: %s\n" % (v["ref"], e))
         _color(sk, capa)
     ox, oy = origen
-    for (x, y, texto, _tam) in textos:
-        _texto(doc, [texto], ox + x, oy + y)
+    for t in textos:
+        x, y, texto = t[:3]
+        obj = _texto(doc, [texto], ox + x, oy + y)
+        if len(t) > 4 and t[4] == "aviso":
+            _estilo_aviso(obj)
+            grupo.Label2 = "NOTA PARA EL FABRICANTE: el fijo inferior ha de ser de cristal (ver texto bajo el croquis)"
     for c in cotas:
         _cota(doc, c, origen)
     ficha = ["%s - %s" % (v["ref"], v["nombre"]),
